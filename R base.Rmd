@@ -1,0 +1,200 @@
+```{r}
+print('hello world')
+```
+```{r}
+1+2
+```
+```{r}
+a=3
+print(class(a))
+```
+```{r}
+age = readline("enter your age :  ")
+age = as.integer(age)
+print(paste("your age is ", age))
+```
+```{r}
+l = 0:20 # a sequence or a range in python
+print(l)
+
+```
+```{r}
+l2 = c(10,25,5,7,9) # an array or a list l2 = [10,25,5,7,9]
+print(l2)
+
+
+```
+```{r}
+print(l2[1]) # the index starts at 1 not at 0 like in python
+
+```
+```{r}
+l3 = seq(2,25)
+print(l3)
+```
+```{r}
+l4 = seq(2, 25, 2) # this is like range in python
+print(l4)
+
+```
+```{r}
+# if and esle
+a = 0
+if (a > 0){
+  print(paste(a, "is positive"))
+}else if(a < 0) {
+  print(paste(a, "is negative"))
+}else {print(paste(a, "is equal to 0"))}
+
+```
+```{r}
+l = c(6, 5, 15, 78, 20)
+print(l)
+
+
+```
+```{r}
+print(length(l)) # like len() in python
+```
+```{r}
+1:length(l)
+
+```
+```{r}
+# for loop
+for (i in seq(1,length(l))) {
+  print(paste("l[", i, "] = ", l[i]))
+}
+
+
+```
+```{r}
+# while loop
+i = 1
+while(i<length(l)+1){
+  print(paste("l[", i, "] = ", l[i]))
+  i=i+1
+}
+
+```
+```{r}
+l=c(2,4,7,10,11)
+s = 0
+i = 1
+while(i<length(l)+1){
+  s = s+l[i]
+  i = i+1
+}
+print(paste('sum=',s))
+```
+```{r}
+print(length(l))
+```
+```{r}
+M<- matrix(c(2,3,4,1,0,1),byrow=T,nrow=2,ncol=3)
+print(M)
+```
+```{r}
+print(M[1,1])
+```
+```{r}
+i<-1
+while(i<nrow(M)+1){
+  j<-1
+  while(j<ncol(M)+1){
+    print(paste('M[',i,j,']=',M[i,j]))
+    j=j+1
+  }
+  i<-i+1
+}
+```
+```{r}
+s<-0
+for (i in 1:nrow(M)){
+  for (j in 1:ncol(M)){
+    s<-s+M[i,j]
+print(s)
+  }
+}
+```
+```{r}
+A=matrix(c(1,2,3,4), byrow=T, nrow=2, ncol=2)
+A%*%M
+```
+```{r}
+B=matrix(c(2,0,0,1), byrow=T, nrow=2, ncol=2)
+A*B
+```
+```{r}
+A+B
+```
+```{r}
+A-B
+```
+```{r}
+t(M)
+```
+```{r}
+M[,1]
+```
+```{r}
+M[1,]
+```
+```{r}
+Hello<-function(name){
+  print(paste('Hello',"", name))
+}
+```
+```{r}
+Hello("Guillaume")
+```
+```{r}
+power<-function(a,b){
+  return(a**b)
+}
+```
+```{r}
+power(2,3)
+```
+```{r}
+power<-function(a,b=2){
+  return(a**b)
+}
+```
+```{r}
+power(3)
+```
+```{r}
+solve_quadratic <- function(a, b, c) {
+  if (a == 0) {
+    cat("It is not a quadratic equation.\n")
+    return("a must be different than 0")
+  }
+
+  discriminant <- (b^2) - 4*a*c
+
+  if (discriminant > 0) {
+    root1 <- (-b + sqrt(discriminant)) / (2*a)
+    root2 <- (-b - sqrt(discriminant)) / (2*a)
+    cat(sprintf("root1=%.2f and root2=%.2f\n", root1, root2))
+  } else if (discriminant == 0) {
+    root1 <- -b / (2*a)
+    root2 <- root1
+    cat(sprintf("root1=%.2f and root2=%.2f\n", root1, root2))
+  } else {
+    realPart <- -b / (2*a)
+    imagePart <- sqrt(-discriminant) / (2*a)
+    cat(sprintf("root1=%.2f+%.2fi and root2=%.2f-%.2fi\n", realPart, imagePart, realPart, imagePart))
+  }
+}
+```
+```{r}
+solve_quadratic(2,3,4)
+```
+```{r}
+solve_quadratic(0,1,5)
+```
+```{r}
+nwsdu
+```
+

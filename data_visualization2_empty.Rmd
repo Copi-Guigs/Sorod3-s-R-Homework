@@ -1,0 +1,160 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+  word_document: default
+---
+
+```{r}
+iris <- read.csv("data/iris_with_header.csv")
+head(iris)
+```
+
+```{r}
+plot(iris$sepal_length,iris$sepal_width, pch=16, col="blue", xlab="Sepal length", ylab="Sepal width", main="Iris Data")
+```
+
+```{r}
+plot(iris$sepal_length,iris$sepal_width, pch=16, xlab="Sepal length", ylab="Sepal width", 
+     main="Iris Data", col=factor(iris$species), cex=1.5)
+```
+
+```{r}
+colors=c("red", "green", "blue")
+plot(iris$sepal_length,iris$sepal_width, pch=16, xlab="Sepal length", ylab="Sepal width", 
+     main="Iris Data", col=colors[factor(iris$species)], cex=1.5)
+```
+
+
+```{r}
+plot(iris$sepal_length, type = "l", col="red", ylim = c(0,10), ylab = "Iris Data")
+lines(iris$sepal_width, type="l", col='green')
+lines(iris$petal_length, type="l", col='blue')
+lines(iris$petal_width, type="l", col='yellow')
+legend("topleft", c("sepal_length", "sepal_width", "petal_length", "petal_width"), cex = 0.8, fill = c("red", "green", "blue", "yellow"))
+```
+
+```{r}
+library(RColorBrewer)
+barplot(iris$sepal_length) #Creating simple Bar Graph
+barplot(iris$sepal_length,col  = brewer.pal(3,"Set1"))
+barplot(table(iris$species,iris$sepal_length),col  = brewer.pal(3,"Set1")) #Stacked Plot
+```
+
+```{r}
+par(mfrow=c(2,2))
+boxplot(iris$sepal_length,col="red")
+boxplot(iris$sepal_length~iris$species,col="red")
+boxplot(iris$sepal_length~iris$species,col=heat.colors(3))
+boxplot(iris$sepal_length~iris$species,col=topo.colors(3))
+```
+
+```{r}
+table(iris$species)
+```
+
+
+
+```{r}
+pie(table(iris$species))
+
+```
+
+```{r}
+library(plotrix)
+lbl <- unique(iris$species)
+pie3D(table(iris$species),labels = lbl,explode = 0.1, main = "Specices")
+```
+
+```{r}
+stock <- read.csv("./data/EURUSD=X.csv")
+head(stock)
+```
+```{r}
+dim(stock)
+```
+
+
+```{r}
+stock2 <- stock[, c("Date", "Open")]
+stock2$Date <- as.Date(stock2$Date)
+head(stock2)
+```
+
+
+
+
+
+```{r}
+stock2.ts = ts(stock2, frequency = 12, start = c(2021,1))
+plot.ts(stock2.ts)
+```
+```{r}
+stock2$Date[1:20]
+```
+
+```{r}
+# plotting the data
+plot(stock2$Date, stock$Open, cex = 0.9 ,type = "l" , xaxt = "n", xlab = "Date", ylab = "Value" )
+  
+# Add dates to x-axis
+axis(1, stock2$Date,format(stock2$Date, "%Y-%m-%d"))
+```
+
+
+
+
+```{r}
+library(ggplot2) # or library("ggplot2")
+
+#create time series plot
+p <-  ggplot(stock2, aes(x=Date, y=Open)) +
+       geom_line() 
+
+
+
+p + scale_x_date(date_labels = "%Y %b %d", date_breaks = "2 week") + theme(axis.text.x=element_text(angle=60, hjust=1)) 
+
+
+
+```
+
+
+
+
+```{r}
+wine <- read.csv("data/winemag-data-130k-v2.csv")
+head(wine)
+```
+
+
+```{r}
+hist(wine$points, xlab="points", main = "Wine Review Scores")
+```
+
+```{r}
+unique_points <- unique(wine$points)
+unique_points
+```
+
+```{r}
+points_frequency <- table(wine$points)
+```
+
+```{r}
+points_frequency
+```
+
+```{r}
+barplot(points_frequency)
+```
+
+
+```{r}
+pie(table(wine$points))
+```
+
+
+
+
+

@@ -1,0 +1,347 @@
+```{r}
+name <- "Guillaume"
+print(name)
+```
+```{r}
+num1 <- 10
+num2 <- 7
+print(num1 + num2)
+```
+```{r}
+is_raining <- TRUE
+print(is_raining)
+print(typeof(is_raining))
+```
+```{r}
+fav <- readline("Enter your favorite number: ")
+print(fav)
+```
+```{r}
+x <- "100"
+x_int <- as.integer(x)
+print(x_int)
+print(typeof(x_int))
+```
+```{r}
+price <- 9.99
+price_int <- as.integer(price)
+print(price_int)
+```
+```{r}
+text <- "This is line 1\nThis is line 2"
+cat(text)
+```
+```{r}
+print(strrep("Hello ", 5))
+```
+```{r}
+message <- "My score is "
+num <- 95
+result <- paste0(message, num)
+print(result)
+```
+```{r}
+text <- "I have an apple and a banana"
+new_text <- sub("apple", "orange", text)
+print(new_text)
+
+```
+```{r}
+radius <- 5
+pi_val <- 3.14
+area <- pi_val * radius^2
+print(area)
+```
+```{r}
+num <- 17
+is_even <- (num %% 2 == 0)
+print(is_even)
+```
+```{r}
+x <- 5
+x <- x + 10   # R does not have +=
+print(x)
+```
+```{r}
+a <- 12
+b <- 20
+print(a > b)
+print(a <= b)
+```
+```{r}
+age <- 16
+is_teen <- (age >= 13 & age <= 19)
+print(is_teen)
+```
+```{r}
+char <- 'y'
+result <- (char == 'y' | char == 'n')
+print(result)
+```
+```{r}
+is_logged_in <- TRUE
+flipped <- !is_logged_in
+print(flipped)
+```
+```{r}
+list_a <- list(1, 2, 3)
+list_b <- list(1, 2, 3)
+
+print(identical(list_a, list_b)) 
+print(list_a is list_b)    
+```
+```{r}
+my_list <- c(1, 2, 3, 4, 5)
+print(5 %in% my_list)
+```
+```{r}
+value <- NULL
+print(is.null(value))
+```
+```{r}
+num <- 4
+if (num > 0) {
+  print("Positive")
+}
+```
+```{r}
+n <- 7
+if (n %% 2 == 0) {
+  print("Even")
+} else {
+  print("Odd")
+}
+```
+```{r}
+grade <- 82
+
+if (grade < 50) {
+  print("F")
+} else if (grade <= 69) {
+  print("C")
+} else if (grade <= 89) {
+  print("B")
+} else {
+  print("A")
+}
+```
+```{r}
+fruits <- c("apple", "banana", "cherry")
+
+for (f in fruits) {
+  print(f)
+}
+```
+```{r}
+total <- 0
+
+for (i in 1:10) {
+  total <- total + i
+}
+
+print(total)
+```
+```{r}
+i <- 5
+
+while (i >= 1) {
+  print(i)
+  i <- i - 1
+}
+```
+```{r}
+repeat {
+  txt <- readline("Enter something (type 'stop' to quit): ")
+  if (tolower(txt) == "stop") break
+}
+```
+
+```{r}
+for (i in 1:4) {
+  line <- ""
+  for (j in 1:4) {
+    line <- paste0(line, "#")
+  }
+  print(line)
+}
+```
+```{r}
+for (i in 1:10) {
+  if (i == 5) break
+  print(i)
+}
+```
+```{r}
+for (i in 1:10) {
+  if (i == 5) next
+  print(i)
+}
+```
+```{r}
+greet <- function() {
+  print("Hello, there!")
+}
+greet()
+```
+
+
+```{r}
+multiply <- function(a, b) {
+  return(a * b)
+}
+multiply(3, 4)
+```
+
+
+```{r}
+describe_pet <- function(pet_name, animal_type = "dog") {
+  cat("I have a", animal_type, "named", pet_name, "\n")
+}
+
+describe_pet("Buddy")
+describe_pet("Luna", "cat")
+
+```
+
+
+```{r}
+get_max <- function(nums) {
+  return(max(nums))
+}
+
+get_max(c(1, 5, 2, 9))
+```
+
+
+```{r}
+demo_scope <- function() {
+  x <- 10
+  print(x)
+}
+
+demo_scope()
+```
+
+
+```{r}
+y <- 42   # global
+
+print_global <- function() {
+  print(y)
+}
+
+print_global()
+```
+
+
+```{r}
+square <- function(x) x^2
+square(5)
+```
+```{r}
+nums <- c(1, 2, 3, 4, 5, 6)
+evens <- Filter(function(x) x %% 2 == 0, nums)
+print(evens)
+```
+
+
+```{r}
+temps_C <- c(0, 10, 20)
+
+temps_F <- sapply(temps_C, function(c) c * 9/5 + 32)
+temps_F
+
+```
+
+
+```{r}
+countdown <- function(n) {
+  if (n < 0) return()
+  print(n)
+  countdown(n - 1)
+}
+
+countdown(5)
+```
+```{r}
+colors <- list("red", "blue", "green")
+print(colors[[2]])
+```
+```{r}
+colors <- append(colors, "yellow")
+colors
+```
+```{r}
+months <- c("Jan", "Feb", "Mar", "Apr")
+months
+```
+
+
+```{r}
+student <- list(
+  name = "Alice",
+  age = 20,
+  courses = c("Math", "Biology")
+)
+```
+
+
+```{r}
+student$age
+```
+```{r}
+student$year <- 2
+student
+```
+
+
+```{r}
+nums <- c(1, 2, 3, 4, 5, 1)
+unique_nums <- unique(nums)
+unique_nums
+```
+
+
+```{r}
+colors <- c("red", "yellow", "blue")
+colors <- colors[colors != "yellow"]
+colors
+```
+
+```{r}
+names(student)
+```
+
+
+```{r}
+set1 <- c(1, 2, 3)
+set2 <- c(2, 3, 4)
+
+intersect(set1, set2)
+```
+```{r}
+arr <- c(1, 2, 3, 4, 5)
+arr
+```
+
+
+```{r}
+matrix_zeros <- matrix(0, nrow = 3, ncol = 3)
+matrix_zeros
+```
+
+```{r}
+df <- data.frame(
+  Name = c("Alice", "Bob"),
+  Age = c(24, 35)
+)
+df
+```
+
+
+```{r}
+data(iris)
+iris
+```
+```
+

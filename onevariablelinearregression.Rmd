@@ -1,0 +1,130 @@
+```{r}
+data<-read.csv('./data/ex1data1.txt',header=FALSE)
+```
+```{r}
+data
+```
+```{r}
+colnames(data)<-c('population','profit')
+```
+
+
+```{r}
+data
+```
+```{r}
+plot(data$population, data$profit, pch=16, xlab='population', ylab='profit', main='population VS profit', col='red')
+```
+```{r}
+costfunction<- function(X,y,theta=c(0,0)){
+  m=length(y)
+  ones=matrix(1,m,1)
+  X_extend=matrix(c(ones,X),ncol=2)
+  h=X_extend%*%theta
+  J=sum((h-y)^2)/(2*m)
+  return(J)
+}
+```
+```{r}
+costfunction(data$population,data$profit)
+```
+```{r}
+gradientdescent<-function(X,y,theta=c(0,0),num_iters=1500,alpha=0.01){
+  m=length(y)
+  ones=matrix(1,m,1)
+  X_extend=matrix(c(ones,X),ncol=2)
+  J_history=c()
+  for (i in 1:num_iters){
+    h=X_extend%*%theta
+    theta[1]=theta[1]-alpha/m*sum(h-y)
+    theta[2]=theta[2]-alpha/m*sum((h-y)*X)
+    J=sum((h-y)^2)/(2*m)
+    J_history[i]=J
+  }
+  return(list('theta'=theta,'J_history'=J_history))
+}
+```
+```{r}
+result=gradientdescent(data$population,data$profit)
+```
+```{r}
+theta=result$theta
+```
+```{r}
+J_history=result$J_history
+```
+```{r}
+plot(c(1:1500),J_history,type='l',xlab='iteration',ylab='cost value')
+```
+```{r}
+plot(data$population,data$profit,pch=16, xlab='population', ylab='profit', main='population VS profit',col='red',abline(a=theta[1],b=theta[2]))
+```
+```{r}
+data<-read.csv('./data/ex1data2.txt',header=FALSE)
+```
+```{r}
+data
+```
+```{r}
+colnames(data)<-c('size','bedroom','price')
+```
+```{r}
+data
+```
+```{r}
+costfunctionM<- function(X,y,theta=c(0,0,0)){
+  m=length(y)
+  ones=matrix(1,m,1)
+  X_extend=cbind(ones,X)
+  X_extend=as.matrix(X_extend)
+  h=X_extend%*%theta
+  J=sum((h-y)^2)/(2*m)
+  return(J)
+}
+```
+```{r}
+X=data[,1:2]
+y=data[,3]
+```
+```{r}
+costfunctionM(X,y)
+```
+```{r}
+gradientdescentM<-function(X,y,theta=c(0,0,0),num_iters=100,alpha=0.01){
+  m=length(y)
+  ones=matrix(1,m,1)
+  X_extend=cbind(ones,X)
+  X_extend=as.matrix(X_extend)
+  J_history=c()
+  for (i in 1:num_iters){
+    h=X_extend %*% theta
+    theta[1]=theta[1]-alpha/m*sum(h-y)
+    theta[2]=theta[2]-alpha/m*sum((h-y)*X[,1])
+    theta[3]=theta[3]-alpha/m*sum((h-y)*X[,2])
+    J=sum((h-y)^2)/(2*m)
+    J_history[i]=J
+  }
+  return(list('theta'=theta,'J_history'=J_history))
+}
+```
+
+
+
+```{r}
+r1=gradientdescentM(X,y,alpha=0.1,num_iters=100)
+r2=gradientdescentM(X,y,alpha=0.3,num_iters=100)
+r3=gradientdescentM(X,y,alpha=1,num_iters=100)
+```
+```{r}
+J1=r1$J_history
+J2=r2$J_history
+J3=r3$J_history
+```
+```{r}
+plot(c(1:100),J1,xlab='num_iters',ylab='cost_history',col='red',type='l')
+lines(c(1:100),J2,col='blue',type='l')
+lines(c(1:100),J3,col='green',type='l')
+```
+```{r}
+
+```

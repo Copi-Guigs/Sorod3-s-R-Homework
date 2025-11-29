@@ -1,0 +1,206 @@
+
+DATA CLEANING
+
+
+```{r}
+# load the oil-spill.csv file
+data <- read.csv('./data/oil-spill.csv',header=FALSE)
+# print the first 5 rows
+head(data)
+```
+
+```{r}
+# print the shape or dimension of the data
+dim(data)
+```
+
+
+```{r}
+#display number of unique values for each column
+for (i in 1:ncol(data)) {
+  print(paste('column',i, ':',nrow(unique(data[i]))))
+}
+
+```
+
+
+
+```{r}
+# display the percentage of unique values for each columns
+for (i in 1:ncol(data)){
+  x<-(nrow(unique(data[i]))/nrow(data)*100)
+  print(print(paste('columns',i, ':',round(x,2),"%")))
+}
+```
+```{r}
+for (i in 1:ncol(data)) {
+  unique_count <- length(unique(data[, i]))
+  total_count <- nrow(data)
+  percent_unique <- (unique_count / total_count) * 100
+  print(paste('column', i, ':', sprintf('%.2f%%', percent_unique)))
+}
+```
+
+
+
+```{r}
+for (i in 1:ncol(data)) {
+  unique_count <- length(unique(data[, i]))
+  total_count <- nrow(data)
+  percent_unique <- (unique_count / total_count) * 100
+  
+  if (percent_unique < 1) {
+    print(paste('column', i,'=', sprintf('%.2f%%', percent_unique)))
+  }
+}
+```
+
+
+
+```{r}
+# delete column that has 1 unique value
+to_del<-c()
+for (i in 1:ncol(data)) {
+  n_unique <- nrow(unique(data[i]))
+  if (n_unique == 1) {
+   to_del<-c(to_del,i)
+  }
+}
+```
+```{r}
+#print the column to delete
+print(to_del)
+```
+
+
+```{r}
+#print the dimension of the data
+print(dim(data))
+```
+
+```{r}
+names(data)
+```
+
+```{r}
+data1 = subset(data, select = -to_del)
+print(dim(data1))
+```
+
+
+```{r}
+#delete the column
+data1<-data[,! %in% c(23)]
+dim(data1)
+```
+```{r}
+#print the dimension of the new data
+print(dim(data))
+```
+
+```{r}
+# delete columns that have less than 1% unique values
+cols_to_delete <- which(sapply(data, function(x) (length(unique(x)) / length(x)) < 0.01))
+
+# print the columns to delete
+print(cols_to_delete)
+# print the dimension of the data before deletion
+print(dim(data))
+# delete the columns
+data <- data[, -cols_to_delete]
+
+# print the dimension of the new data
+print(dim(data)
+```
+
+
+
+```{r}
+# load the iris.csv file
+iris_data = read.csv('./data/iris.csv', header=FALSE)
+# print the 6 first rows
+head(iris_data)
+```
+
+
+```{r}
+# display all duplicate rows
+iris_data[duplicated(iris_data), ]
+
+```
+
+
+
+```{r}
+# delete rows that contain duplicate data
+iris_data1<-iris_data[!duplicated(iris_data),]
+#print(duplicated_rows)
+dim(iris_data1)
+```
+```{r}
+head(iris_data2)
+```
+
+
+```{r}
+# display all duplicate rows
+
+???
+
+```
+
+
+```{r}
+# delete rows that contain duplicate data
+???
+  
+```
+
+```{r}
+# copy iris_data to iris_data3
+iris_data3 ???
+# print the first 6 rows of iris_data3
+???
+```
+
+```{r}
+# change columns names with the following: "Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width", "Species"
+???
+
+# print the head of the data
+???
+```
+
+```{r}
+# print the dimension of the data
+???
+```
+```{r}
+# print the data summary
+???
+```
+
+
+
+```{r}
+# print duplicated rows
+???
+```
+
+```{r}
+# print not duplicated rows
+???
+```
+
+```{r}
+# Remove duplicates based on Sepal.Width columns
+???
+```
+
+
+
+
+
+
+
+
